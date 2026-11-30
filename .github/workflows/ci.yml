@@ -145,7 +145,7 @@ jobs:
 
       - name: Cache Lean dependencies
         id: lean-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: formal/aeneas/.lake/packages
           key: club-kdl-lean-${{ runner.os }}-${{ runner.arch }}-v1-${{ hashFiles('formal/aeneas/lean-toolchain', 'formal/aeneas/lake-manifest.json', 'formal/aeneas/lakefile.toml') }}
@@ -177,7 +177,7 @@ jobs:
 
       - name: Upload mutation proof logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lean-mutation-logs
           path: formal/aeneas/.lake/*.log
